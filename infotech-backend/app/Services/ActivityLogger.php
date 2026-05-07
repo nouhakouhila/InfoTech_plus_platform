@@ -173,4 +173,59 @@ public static function inviteRevoked(int $revokedBy, string $email): void
         userAgent: self::ua()
     );
 }
+
+// Called when 2FA code is sent to email
+public static function twoFactorCodeSent(int $userId): void
+{
+    ActivityLog::record(
+        event:     'two_factor_code_sent',
+        userId:    $userId,
+        ip:        self::ip(),
+        userAgent: self::ua()
+    );
+}
+
+// Called on successful 2FA verification → full login complete
+public static function twoFactorVerified(int $userId): void
+{
+    ActivityLog::record(
+        event:     'two_factor_verified',
+        userId:    $userId,
+        ip:        self::ip(),
+        userAgent: self::ua()
+    );
+}
+
+// Called when wrong code is entered
+public static function twoFactorFailed(int $userId): void
+{
+    ActivityLog::record(
+        event:     'two_factor_failed',
+        userId:    $userId,
+        ip:        self::ip(),
+        userAgent: self::ua()
+    );
+}
+
+// Called when 2FA is enabled by an admin
+public static function twoFactorEnabled(int $userId): void
+{
+    ActivityLog::record(
+        event:     'two_factor_enabled',
+        userId:    $userId,
+        ip:        self::ip(),
+        userAgent: self::ua()
+    );
+}
+
+// Called when 2FA is disabled by an admin
+public static function twoFactorDisabled(int $userId): void
+{
+    ActivityLog::record(
+        event:     'two_factor_disabled',
+        userId:    $userId,
+        ip:        self::ip(),
+        userAgent: self::ua()
+    );
+}
 }

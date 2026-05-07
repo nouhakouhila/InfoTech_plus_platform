@@ -21,6 +21,14 @@ class User extends Authenticatable
     'locked_until',            
     'password_reset_token',
     'password_reset_expires_at',
+    'two_factor_enabled',        
+    'two_factor_code',           
+    'two_factor_expires_at',     
+    'two_factor_attempts', 
+    'two_factor_method',      // ← add
+    'totp_secret',            // ← add
+    'totp_confirmed',         // ← add
+    'totp_backup_codes', 
 ];
 
     // NEVER expose these in API responses
@@ -30,12 +38,19 @@ class User extends Authenticatable
         'password_reset_token',   // ← hash of the token, never send to client
         'failed_login_attempts',
         'locked_until',
+        'two_factor_code',           // ← add — NEVER expose the hash
+        'two_factor_attempts',       // ← add — NEVER expose the attempts
+        'totp_secret',            // ← add — NEVER expose the secret
+        'totp_backup_codes', 
     ];
 
     protected $casts = [
         'email_verified_at'          => 'datetime',
         'locked_until'               => 'datetime',
         'password_reset_expires_at'  => 'datetime',
+        'two_factor_enabled'        => 'boolean',   // ← add
+        'two_factor_expires_at'     => 'datetime', 
+        'totp_confirmed'            => 'boolean',
         'password'                   => 'hashed',   // auto-hash on assignment (Laravel 10+)
     ];
 

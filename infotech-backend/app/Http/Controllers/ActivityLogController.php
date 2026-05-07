@@ -107,6 +107,11 @@ class ActivityLogController extends Controller
             'session_expired'          => 'Session expired',
             'admin_restored' => 'Admin account restored',
             'invite_revoked' => 'Invite revoked',
+            'two_factor_code_sent' => '2FA code sent',
+            'two_factor_verified'  => '2FA verification successful',
+            'two_factor_failed'    => '2FA wrong code attempt',
+            'two_factor_enabled'   => '2FA enabled',
+            'two_factor_disabled'  => '2FA disabled',
             default                    => ucfirst(str_replace('_', ' ', $event)),
         };
     }
@@ -128,6 +133,11 @@ class ActivityLogController extends Controller
             'password_reset_completed' => 'success',
             'admin_restored' => 'info',
             'invite_revoked' => 'warning',
+            'two_factor_code_sent' => 'info',
+            'two_factor_verified'  => 'success',
+            'two_factor_failed'    => 'error',
+            'two_factor_enabled'   => 'success',
+            'two_factor_disabled'  => 'warning',
 
             default                    => 'info',
         };
