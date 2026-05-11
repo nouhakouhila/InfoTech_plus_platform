@@ -9,6 +9,13 @@ use App\Http\Controllers\Auth\InviteController;
 use App\Http\Controllers\Auth\TeamController;
 use App\Http\Controllers\Auth\TwoFactorController;
 use App\Http\Controllers\ActivityLogController;
+use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\TransactionController;
+use App\Http\Controllers\ExpenseController;
+use App\Http\Controllers\InvoiceController;
+use App\Http\Controllers\StatisticsController;
+use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 
 // ══════════════════════════════════════════════════════════════════
@@ -84,6 +91,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
         }); // ← closes prefix('two-factor')
 
     }); // ← closes prefix('auth')
+     
 
 
     // ── Admin management actions (/api/admin/) ─────────────────────
@@ -104,5 +112,37 @@ Route::middleware(['auth:sanctum'])->group(function () {
              ->middleware('throttle:10,1');
 
     }); // ← closes prefix('admin')
+
+            // Services catalog
+        Route::get('/services',              [ServiceController::class, 'index']);
+        Route::post('/services',             [ServiceController::class, 'store']);
+        Route::put('/services/{service}',    [ServiceController::class, 'update']);
+        Route::delete('/services/{service}', [ServiceController::class, 'destroy']);
+
+           Route::get('/dashboard', [DashboardController::class, 'index']);
+
+        // Product inventory
+        Route::get('/products',                       [ProductController::class, 'index']);
+        Route::post('/products',                      [ProductController::class, 'store']);
+        Route::put('/products/{product}',             [ProductController::class, 'update']);
+        Route::delete('/products/{product}',          [ProductController::class, 'destroy']);
+        Route::post('/products/{product}/stock',      [ProductController::class, 'adjustStock']);
+
+        // Transactions
+        Route::get('/transactions',                   [TransactionController::class, 'index']);
+        Route::post('/transactions',                  [TransactionController::class, 'store']);
+        Route::delete('/transactions/{transaction}',  [TransactionController::class, 'destroy']);
+
+        // Expenses
+        Route::get('/expenses',              [ExpenseController::class, 'index']);
+        Route::post('/expenses',             [ExpenseController::class, 'store']);
+        Route::put('/expenses/{expense}',    [ExpenseController::class, 'update']);
+        Route::delete('/expenses/{expense}', [ExpenseController::class, 'destroy']);
+
+        // Invoice generation
+        Route::post('/transactions/{transaction}/invoice', [InvoiceController::class, 'generate']);
+
+        // Statistics
+        Route::get('/statistics', [StatisticsController::class, 'index']);
 
 }); // ← closes middleware(['auth:sanctum'])
